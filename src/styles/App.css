@@ -1,0 +1,204 @@
+:root {
+  --primary: #1769b0;
+  --primary-light: #2694e8;
+  --primary-dark: #123b70;
+  --primary-darker: #092b50;
+  --accent-green: #087f5b;
+  --accent-green-hover: #056644;
+  --text-main: #1e293b;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --bg-soft: #f5f9fd;
+  --bg-lighter: #edf6ff;
+  --border-light: #e2e8f0;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--text-main); background: #fff; line-height: 1.65; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--primary-light); outline-offset: 3px; }
+
+/* NAVBAR */
+.navbar { height: 78px; padding: 0 7%; display: flex; align-items: center; justify-content: space-between; background: #fff; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-light); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--primary-dark); }
+.brand-logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+.brand h3 { font-size: 15px; letter-spacing: 0.5px; }
+.nav-links { display: flex; gap: 26px; }
+.nav-links a { text-decoration: none; color: var(--text-body); font-size: 14px; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+.nav-links a:hover { color: var(--primary); border-color: var(--primary); }
+.nav-button, .btn-primary { background: var(--primary); color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; transition: background 0.2s; }
+.nav-button:hover, .btn-primary:hover { background: var(--primary-dark); }
+
+/* HERO */
+.hero { min-height: calc(100dvh - 78px); display: flex; flex-direction: column; justify-content: center; padding: 70px 8% 50px; color: #fff;
+  background: linear-gradient(90deg, rgba(9, 43, 80, 0.95) 0%, rgba(9, 43, 80, 0.7) 60%, rgba(9, 43, 80, 0.45)), url("/images/gedung.jpeg") center/cover no-repeat; }
+.hero-content { max-width: 640px; margin: auto 0; }
+.hero-label, .section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: var(--primary); }
+.section-label::before, .hero-label::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+.hero-label { color: #9bd5ff; }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.15; margin: 20px 0; font-weight: 700; }
+.hero h1 span { display: block; color: #8fd0ff; font-weight: 400; font-style: italic; }
+.hero p { color: #dbe7f3; max-width: 540px; font-size: 17px; line-height: 1.8; }
+.hero-actions { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+.btn-outline { border: 1.5px solid rgba(255, 255, 255, 0.7); color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.2s; }
+.btn-outline:hover { background: #fff; color: var(--primary-dark); }
+.hero-levels { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 50px; background: #fff; border-radius: 10px; overflow: hidden; color: var(--text-main); }
+.hero-level { padding: 20px 22px; text-decoration: none; color: inherit; border-right: 1px solid var(--border-light); transition: background 0.2s; }
+.hero-level:last-child { border-right: 0; }
+.hero-level:hover { background: var(--bg-lighter); }
+.hero-level strong { display: block; font-family: var(--serif); font-size: 22px; color: var(--primary); }
+.hero-level span { font-size: 13px; color: var(--text-muted); }
+
+/* SHARED */
+.section { padding: 90px 8%; }
+.section-heading { max-width: 620px; margin-bottom: 44px; }
+.section-heading h2, .about-content h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.25; margin: 14px 0; color: var(--primary-dark); }
+.section-heading p, .about-content p { color: var(--text-muted); line-height: 1.8; margin-bottom: 14px; }
+
+/* ABOUT: teks kiri, foto kanan */
+.about { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; }
+.about-content { order: 1; }
+.about-image { order: 2; }
+.about-image img { width: 100%; height: 440px; object-fit: cover; border-radius: 4px 80px 4px 80px; }
+.vision-box { margin-top: 26px; padding: 4px 0 4px 20px; border-left: 4px solid var(--accent-green); }
+.vision-box h3 { color: var(--accent-green); font-size: 17px; margin-bottom: 6px; }
+.vision-box p { margin: 0; font-style: italic; color: var(--text-body); }
+
+/* EDUCATION: kartu horizontal 2 kolom */
+.education { background: var(--bg-soft); }
+.school-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.school-card { display: flex; height: 100%; background: #fff; border: 1px solid var(--border-light); border-radius: 10px; overflow: hidden; transition: border-color 0.2s; }
+.school-card:hover { border-color: var(--primary); }
+.school-card img { width: 38%; min-height: 230px; object-fit: cover; flex-shrink: 0; }
+.school-info { padding: 24px; display: flex; flex-direction: column; }
+.school-info h3 { color: var(--primary); font-size: 26px; }
+.school-info h4 { font-size: 13.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; }
+.school-info p { font-size: 14px; color: var(--text-body); line-height: 1.7; margin-bottom: 14px; flex: 1; }
+.school-info a { color: var(--primary); text-decoration: none; font-size: 13.5px; font-weight: 700; }
+.school-info a:hover { text-decoration: underline; }
+
+/* GALLERY */
+.gallery .section-heading { max-width: none; display: flex; flex-direction: column; }
+.gallery-grid, .school-gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery-item { position: relative; border-radius: 8px; overflow: hidden; background: var(--bg-lighter); height: 100%; }
+.gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.gallery-item h3 { font-family: inherit; font-size: 14px; font-weight: 600; color: var(--primary-dark); padding: 12px 14px; }
+
+/* REGISTRATION: pita biru, rata kiri */
+.registration { background: var(--primary-dark); color: #fff; padding: 70px 8%; }
+.registration .section-heading { max-width: 640px; margin: 0; }
+.registration .section-label { color: #9bd5ff; }
+.registration h2 { color: #fff; }
+.registration p { color: #cfdceb; }
+.registration-button { display: inline-block; margin-top: 12px; padding: 14px 32px; background: var(--accent-green); color: #fff; text-decoration: none; border-radius: 6px; font-weight: 700; transition: background 0.2s; }
+.registration-button:hover { background: var(--accent-green-hover); }
+
+/* SCHOOL GALLERY PAGE */
+.school-gallery-page { min-height: 80vh; }
+.school-gallery-page .section-heading { max-width: 640px; }
+.empty-gallery { grid-column: 1 / -1; color: var(--text-muted); padding: 40px 0; font-style: italic; }
+.gallery-back { margin-top: 40px; }
+.gallery-back a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-levels { grid-template-columns: repeat(2, 1fr); }
+  .hero-level:nth-child(2) { border-right: 0; }
+  .hero-level:nth-child(-n + 2) { border-bottom: 1px solid var(--border-light); }
+  .about { grid-template-columns: 1fr; gap: 40px; }
+  .about-image { order: 0; }
+  .about-image img { height: 320px; }
+  .school-grid { grid-template-columns: 1fr; }
+  .gallery-grid, .school-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { gap: 16px; }
+}
+@media (max-width: 600px) {
+  .navbar { height: 70px; padding: 0 5%; }
+  .hero { padding: 44px 6% 30px; }
+  .hero p { font-size: 15px; }
+  .hero-actions a { padding: 11px 18px; font-size: 13px; }
+  .hero-levels { margin-top: 36px; }
+  .hero-level { padding: 14px 16px; }
+  .section, .registration { padding: 56px 6%; }
+  .school-card { flex-direction: column; }
+  .school-card img { width: 100%; min-height: 0; height: 180px; }
+  .gallery-grid, .school-gallery-grid { grid-template-columns: 1fr; }
+}
+
+/* HAMBURGER */
+.hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; background: transparent; border: 0; cursor: pointer; padding: 8px; }
+.hamburger span { display: block; height: 2px; width: 100%; background: var(--primary-dark); border-radius: 2px; }
+.mobile-backdrop { position: fixed; inset: 0; background: rgba(9, 43, 80, 0.5); z-index: 200; }
+.mobile-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(80vw, 320px); background: #fff; z-index: 201; padding: 25px; display: flex; flex-direction: column; }
+.mobile-close { align-self: flex-end; background: transparent; border: 0; font-size: 22px; cursor: pointer; color: var(--primary-dark); padding: 5px 10px; }
+.mobile-links { display: flex; flex-direction: column; gap: 4px; margin-top: 26px; }
+.mobile-links a { text-decoration: none; color: var(--text-body); font-size: 16px; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+.mobile-links a:hover { color: var(--primary); }
+.mobile-cta { margin-top: 20px; background: var(--primary); color: #fff !important; text-align: center; border-radius: 6px; padding: 14px !important; border-bottom: 0 !important; }
+@media (max-width: 600px) {
+  .hamburger { display: flex; }
+  .nav-links, .nav-button { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* SATU HALAMAN PER MENU */
+.app-shell { min-height: 100dvh; display: flex; flex-direction: column; }
+.app-main { flex: 1; display: flex; flex-direction: column; }
+.page-view { flex: 1; display: flex; flex-direction: column; animation: viewIn 0.3s ease; }
+.page-view > * { flex: 1; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hero { min-height: 0; padding-top: 40px; padding-bottom: 36px; }
+.hero-levels { margin-top: 32px; }
+.section { display: flex; flex-direction: column; justify-content: center; padding: 36px 8%; }
+.about.section { display: grid; align-content: center; }
+.gallery.section, .school-gallery-page.section { justify-content: flex-start; padding: 44px 8%; }
+.section-heading { margin-bottom: 26px; }
+.about-image img { height: min(400px, 52dvh); }
+
+/* Pendidikan: 4 kartu sejajar agar muat satu layar */
+.school-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.school-card { flex-direction: column; }
+.school-card img { width: 100%; min-height: 0; height: 140px; }
+.school-info { padding: 18px; }
+.school-info h3 { font-size: 22px; }
+.school-info p { font-size: 13px; line-height: 1.6; }
+
+/* FOOTER ramping */
+.footer { background: #fff; padding: 10px 5% 14px; }
+.footer-bar { max-width: 900px; margin: 0 auto; background: var(--primary-darker); border-radius: 14px; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.footer-brand { display: flex; flex-direction: column; line-height: 1.3; }
+.footer-brand strong { color: #fff; font-family: var(--serif); font-size: 15px; }
+.footer-brand small { color: var(--text-light); font-size: 11.5px; }
+.footer-icons { display: flex; gap: 10px; }
+.footer-icons a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); color: #9bd5ff; transition: 0.2s; }
+.footer-icons a:hover { background: #9bd5ff; color: var(--primary-darker); }
+
+@media (max-width: 900px) {
+  .school-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-image { order: 0; }
+  .about-image img { height: 240px; }
+  .about.section { align-content: start; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 32px 6% 24px; }
+  .section { padding: 28px 6%; }
+  .section-heading { margin-bottom: 18px; }
+  .section-heading h2, .about-content h2 { font-size: 24px; margin: 8px 0; }
+  .about { gap: 22px; }
+  .about-image img { height: 170px; }
+  .school-grid { grid-template-columns: 1fr; gap: 10px; }
+  .school-card { flex-direction: row; }
+  .school-card img { width: 90px; height: auto; }
+  .school-info { padding: 12px 14px; }
+  .school-info h3 { font-size: 18px; }
+  .school-info h4 { margin-bottom: 4px; font-size: 12px; }
+  .school-info p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 6px; }
+  .footer { padding: 8px 4% 10px; }
+  .footer-bar { padding: 10px 14px; }
+}
